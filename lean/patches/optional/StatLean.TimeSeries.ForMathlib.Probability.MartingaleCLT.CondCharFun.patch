@@ -1,0 +1,15 @@
+--- a/StatLean/TimeSeries/ForMathlib/Probability/MartingaleCLT/CondCharFun.lean
++++ b/StatLean/TimeSeries/ForMathlib/Probability/MartingaleCLT/CondCharFun.lean
+@@ -604,4 +604,5 @@
+ variable {Ω : Type*} [MeasurableSpace Ω] {μ : Measure Ω}
+ 
++set_option maxHeartbeats 6000000 in
+ open Complex in
+ /-- **One tower peel** — the reusable core of every telescope in this file.
+@@ -1301,6 +1302,4 @@
+     rw [Complex.ofReal_exp]
+     congr 1
+-    push_cast
+-    ring
+   rw [hgauss]
+   refine Tendsto.congr (fun n => (hcast n).symm) ?_

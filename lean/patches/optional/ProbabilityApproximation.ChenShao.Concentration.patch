@@ -1,0 +1,54 @@
+--- a/ProbabilityApproximation/ChenShao/Concentration.lean
++++ b/ProbabilityApproximation/ChenShao/Concentration.lean
+@@ -33,4 +33,7 @@
+ variable {X : ι → Ω → ℝ}
+ 
++private lemma absMeasurable {Y : Ω → ℝ} (hY : Measurable Y) :
++    Measurable fun x => |Y x| := by simpa only [Real.norm_eq_abs] using hY.norm
++
+ /-! ### Truncated moment sum -/
+ 
+@@ -44,7 +47,7 @@
+     0 ≤ truncMomentSum (X := X) μ := by
+   refine Finset.sum_nonneg fun i _ => add_nonneg ?_ ?_
+-  · exact setIntegral_nonneg (measurableSet_lt measurable_const (hX i).abs)
++  · exact setIntegral_nonneg (measurableSet_lt measurable_const (absMeasurable (hX i)))
+       fun _ _ => sq_nonneg _
+-  · exact setIntegral_nonneg (measurableSet_le (hX i).abs measurable_const)
++  · exact setIntegral_nonneg (measurableSet_le (absMeasurable (hX i)) measurable_const)
+       fun _ _ => pow_nonneg (abs_nonneg _) _
+ 
+@@ -868,5 +871,5 @@
+     refine (integrable_kernelDensity ξ).mono' ?_ ?_
+     · refine Measurable.aestronglyMeasurable ?_
+-      exact Measurable.ite (measurableSet_le measurable_id.abs measurable_const)
++      exact Measurable.ite (measurableSet_le (absMeasurable measurable_id) measurable_const)
+         (measurable_kernelDensity_right ξ) measurable_const
+     · filter_upwards with t
+@@ -1096,5 +1099,5 @@
+ 
+ lemma measurable_kernelMass (δ : ℝ) : Measurable (kernelMass δ) :=
+-  measurable_id.abs.mul (measurable_const.min measurable_id.abs)
++  (absMeasurable measurable_id).mul (measurable_const.min (absMeasurable measurable_id))
+ 
+ lemma continuous_kernelMass (δ : ℝ) : Continuous (kernelMass δ) :=
+@@ -1152,10 +1155,8 @@
+   have hYc : MemLp Yc 2 μ := by
+     have h := hY.sub (memLp_const (∫ ω, Y ω ∂μ))
+-    convert h using 1
+-    ext ω; simp [Yc, Pi.sub_apply]
++    exact h
+   have hZc : MemLp Zc 2 μ := by
+     have h := hZ.sub (memLp_const (∫ ω, Z ω ∂μ))
+-    convert h using 1
+-    ext ω; simp [Zc, Pi.sub_apply]
++    exact h
+   have hcs := abs_integral_mul_le_sqrt_sq hYc hZc
+   have hvY : ∫ ω, (Yc ω) ^ 2 ∂μ = variance Y μ := by
+@@ -1375,5 +1376,5 @@
+   exact memLp_indicator_const 2
+     ((measurableSet_le measurable_const (measurable_leaveOneOut hXmeas i)).inter
+-      (measurableSet_le (measurable_leaveOneOut hXmeas i) measurable_const))
++      (measurableSet_le (measurable_leaveOneOut hXmeas i) measurable_const)).nullMeasurableSet
+     (1 : ℝ) (Or.inr (measure_ne_top μ _))
+ 

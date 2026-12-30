@@ -1,0 +1,22 @@
+--- a/ProbabilityApproximation/ChenShao/Leaves.lean
++++ b/ProbabilityApproximation/ChenShao/Leaves.lean
+@@ -36,5 +36,5 @@
+ lemma isProbabilityMeasure_map_sumX (hX : ∀ i, AEMeasurable (X i) μ) :
+     IsProbabilityMeasure (μ.map (sumX X)) :=
+-  Measure.isProbabilityMeasure_map (aemeasurable_sumX hX)
++  by constructor; rw [Measure.map_apply_of_aemeasurable (aemeasurable_sumX hX) MeasurableSet.univ, Set.preimage_univ, measure_univ]
+ 
+ lemma cdf_map_sumX_eq_real (hX : ∀ i, AEMeasurable (X i) μ) (x : ℝ) :
+@@ -151,10 +151,10 @@
+     IntegrableOn (fun ω ↦ |Y ω| ^ 3) {ω | |Y ω| ≤ t} μ := by
+   have hset : MeasurableSet {ω | |Y ω| ≤ t} :=
+-    measurableSet_le hYmeas.abs measurable_const
++    measurableSet_le (show Measurable (fun x => |Y x|) by simpa only [Real.norm_eq_abs] using hYmeas.norm) measurable_const
+   have h2 := hY.integrable_sq
+   have h_ind :
+       Integrable (fun ω ↦ ({ω | |Y ω| ≤ t}).indicator (fun ω ↦ |Y ω| ^ 3) ω) μ := by
+     refine (h2.const_mul t).mono' ?_ ?_
+-    · exact (hYmeas.abs.pow_const 3).aestronglyMeasurable.indicator hset
++    · exact ((show Measurable (fun x => |Y x|) by simpa only [Real.norm_eq_abs] using hYmeas.norm).pow_const 3).aestronglyMeasurable.indicator hset
+     · filter_upwards with ω
+       by_cases hω : |Y ω| ≤ t

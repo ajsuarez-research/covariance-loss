@@ -1,0 +1,539 @@
+{
+  "schema": "research-verification-record/v1",
+  "paper": {
+    "id": "covariance-loss",
+    "title": "Frequentist Calibration of Martingale Posteriors: The Limits of Predictive Smoothing",
+    "authors": [
+      "Adam J. Suarez"
+    ],
+    "date": "December 2026",
+    "identifiers": {
+      "doi": "10.5281/zenodo.25766135",
+      "software_doi": "10.5281/zenodo.25765220",
+      "doi_reserved": true,
+      "software_doi_reserved": true
+    },
+    "doi": "10.5281/zenodo.25766135",
+    "editions": {
+      "reading": {
+        "name": "Complete preprint",
+        "pages": 108,
+        "pdf_sha256": "a8d5293627ecf2d8b764e81ebe09cc7656b242c056db97a63290db41a97220d9"
+      },
+      "article": {
+        "name": "Main paper",
+        "pages": 25,
+        "pdf_sha256": "12325056d2869ed4f013ff56935a93b59fe98548763a2ce5f41bf5ff5facf23d"
+      },
+      "supplement": {
+        "name": "Supplement",
+        "pages": 87,
+        "pdf_sha256": "b4d603b222cce1f3b17fd321a1eea3ee40fa63e483886b7231b05823ee1d842a"
+      }
+    },
+    "release_version": "1.0.0",
+    "release_tag": "v1.0.0",
+    "release_date": "2026-12-29"
+  },
+  "lean": {
+    "toolchain": "leanprover/lean4:v4.37.1",
+    "approved_axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "modules": 1462,
+    "declarations": 19885,
+    "libraries": [
+      {
+        "name": "mathlib",
+        "revision": "58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf",
+        "source": "https://github.com/leanprover-community/mathlib4.git",
+        "license": "Apache-2.0",
+        "patch": null
+      },
+      {
+        "name": "Statlib",
+        "revision": "eb94d65b4bbef44f35ac9d75f541b39d63435de3",
+        "source": "https://github.com/stat-lib/statlib.git",
+        "license": "Apache-2.0",
+        "patch": "patches/statlib-v4.36.0-to-4.37.1.patch",
+        "patches": [
+          {
+            "path": "patches/statlib-v4.36.0-to-4.37.1.patch",
+            "sha256": "1beaa5ceb96b2a2a3480e4b597a7cb8937738dfb5716a366ebbd030f1879bae6"
+          }
+        ]
+      },
+      {
+        "name": "StatLean",
+        "revision": "9d93ce137e52679fd3fd715460ab189514825ac2",
+        "source": "https://github.com/StatLean/Stat-Lean.git",
+        "license": "Apache-2.0",
+        "patch": "patches/statlean-9d93ce13-to-4.37.1.patch, patches/optional/StatLean.lakefile.maxHeartbeats.patch, patches/optional/StatLean.AsymptoticStatistics.ForMathlib.Contiguity.patch, patches/optional/StatLean.HypothesisTesting.ForMathlib.QuantileFunction.patch, patches/optional/StatLean.TimeSeries.ForMathlib.Probability.MartingaleCLT.BrownCLT.patch, patches/optional/StatLean.TimeSeries.ForMathlib.Probability.MartingaleCLT.CondCharFun.patch",
+        "patches": [
+          {
+            "path": "patches/statlean-9d93ce13-to-4.37.1.patch",
+            "sha256": "a53033509969ec97bba03ade80c5d4504828a6a184b0d59073aeaef38f0d8a7e"
+          },
+          {
+            "path": "patches/optional/StatLean.lakefile.maxHeartbeats.patch",
+            "sha256": "ba979c551912f10528b27adf4dd1a0f85d436b8fc56fa044a0b57363458ccad2"
+          },
+          {
+            "path": "patches/optional/StatLean.AsymptoticStatistics.ForMathlib.Contiguity.patch",
+            "sha256": "13e35144f8f97f62be048e45afb001adcd3dfc0d9295aa9c302beff6cec1e1db"
+          },
+          {
+            "path": "patches/optional/StatLean.HypothesisTesting.ForMathlib.QuantileFunction.patch",
+            "sha256": "00c08b510d2d66895c8cc230564e534a0026cbf810e49804ec8074cc50a9c90a"
+          },
+          {
+            "path": "patches/optional/StatLean.TimeSeries.ForMathlib.Probability.MartingaleCLT.BrownCLT.patch",
+            "sha256": "e63a54045beec53ea3fc6ba662cc4667162e1a559081427102f5ddd2d1e610ab"
+          },
+          {
+            "path": "patches/optional/StatLean.TimeSeries.ForMathlib.Probability.MartingaleCLT.CondCharFun.patch",
+            "sha256": "40f205189ea884516c4203681cd07923f7cebd78dad0b44c6843a86874f34086"
+          }
+        ]
+      },
+      {
+        "name": "formal-slt",
+        "revision": "6299afae8cbb86e97f5a2e852834907fe86afdb7",
+        "source": "https://github.com/Robby955/FormalSLT.git",
+        "license": "MIT",
+        "patch": "patches/formalslt-v0.5.0-to-4.37.1.patch",
+        "patches": [
+          {
+            "path": "patches/formalslt-v0.5.0-to-4.37.1.patch",
+            "sha256": "b640616cc5e82d280b17003e0bbd564b176af530e12a9225273b8c76bbfb54bb"
+          }
+        ]
+      },
+      {
+        "name": "BrownianMotion",
+        "revision": "8fd8dc52830cdd07cf9cc8eadd533e284425fa6f",
+        "source": "https://github.com/RemyDegenne/brownian-motion",
+        "license": "Apache-2.0",
+        "patch": "patches/optional/BrownianMotion.Auxiliary.MeasureTheory.patch, patches/optional/BrownianMotion.Gaussian.BrownianMotion.patch",
+        "patches": [
+          {
+            "path": "patches/optional/BrownianMotion.Auxiliary.MeasureTheory.patch",
+            "sha256": "9c09a0eac02a4868ce35c12306b1151611b501b9d4a8cf6de4f165862e8b863d"
+          },
+          {
+            "path": "patches/optional/BrownianMotion.Gaussian.BrownianMotion.patch",
+            "sha256": "aee9e57c78c6bc805d043bccc24e2bb0b07bde79e5a8d4def10dfba8bd08aac0"
+          }
+        ]
+      },
+      {
+        "name": "ProbabilityApproximation",
+        "revision": "a2fc5bda874d9b69186c0ba165bf79f3b9897662",
+        "source": "https://github.com/Polarnova/ProbabilityApproximation",
+        "license": "Apache-2.0",
+        "patch": "patches/optional/ProbabilityApproximation.ChenShao.Leaves.patch, patches/optional/ProbabilityApproximation.ChenShao.Concentration.patch, patches/optional/ProbabilityApproximation.ChenShao.UniformBerryEsseen.patch",
+        "patches": [
+          {
+            "path": "patches/optional/ProbabilityApproximation.ChenShao.Leaves.patch",
+            "sha256": "74c9d2671fcd727c9ef56c40b742d68761ec550f3dc8d80d3e51eadbb4749143"
+          },
+          {
+            "path": "patches/optional/ProbabilityApproximation.ChenShao.Concentration.patch",
+            "sha256": "31c79c111d3b6570ae986756da312f07baac8938e2f3c796d596ac4e8c952726"
+          },
+          {
+            "path": "patches/optional/ProbabilityApproximation.ChenShao.UniformBerryEsseen.patch",
+            "sha256": "151f7c83c119618026fc82e5a1652dcf0042bdae1d1940f9b4bd910625d906e2"
+          }
+        ]
+      },
+      {
+        "name": "Cutfast",
+        "revision": "f5eabb300e29a0861553598b55c73a9bdb14cbe1",
+        "source": "https://github.com/djalilchafai/cutoff-fastdiff",
+        "license": "Apache-2.0",
+        "patch": null,
+        "patches": []
+      }
+    ],
+    "source_archive": {
+      "filename": "covariance-loss-lean-v1.0.0.zip",
+      "sha256": "da2b2d594ab9096e7781688c071e8de3ad26fdc3598ccbf79027075c4c0c6952",
+      "bytes": 4826295,
+      "rel_url": "v1.0.0/covariance-loss-lean-v1.0.0.zip",
+      "file_count": 1509,
+      "proof_files_sha256": "f01d03afe9d7a413f26d8f69de02d777e45f31dbb96b802148f9758b32c31001"
+    },
+    "offline_reader_archive": {
+      "filename": "offline-lean-reader.zip",
+      "sha256": "106969e91cb6017e9e4a9e3eb27b89a9cfa0c1e47359fa126927ea14d6f7eb20",
+      "bytes": 13188236,
+      "rel_url": "v1.0.0/offline-lean-reader.zip"
+    },
+    "audit_directives": 16735
+  },
+  "scope": {
+    "summary": "The 239 records cover 222 verified statements and 17 hypotheses. The separately assessed passage on open questions is excluded. The mapping links 9,701 distinct declarations. The project audit covers 19,885 declarations.",
+    "coverage": "The 239 records cover 222 verified statements and 17 hypotheses. The separately assessed passage on open questions is excluded. The mapping links 9,701 distinct declarations.",
+    "mapped_records": 239,
+    "verified_records": 222,
+    "definitions": 0,
+    "assumptions": 17,
+    "excluded": 0,
+    "conventions": 0,
+    "displays_without_separate_proof": 0,
+    "parts": 25,
+    "parts_by_status": {
+      "covered": 25
+    },
+    "printed_labels": 236,
+    "mapped_declarations": 9701,
+    "passages": 1,
+    "passages_by_status": {
+      "excluded": 1
+    },
+    "items": 264,
+    "exclusions_by_kind": {},
+    "passage_exceptions": [
+      "CL-P001"
+    ],
+    "passage_exceptions_by_status": {
+      "excluded": [
+        "CL-P001"
+      ]
+    }
+  },
+  "checks": {
+    "github_actions_run_url": null,
+    "clean_runs": [],
+    "kernels": [
+      "Lean default"
+    ],
+    "evidence_sha256": {
+      "inventory": "46bc5c5f4b267525759e9cfb79df1ddbbd73938427b02be7a996f37939ea456d",
+      "paper_evidence": "0dfff6359f5e37788b67fd7f8d8b2400b041f35ef2a9e9d0ecd70aa739119bb9",
+      "check_report": "87382f11274a0138dbe2abe49145ad0bba68d10f0be05d7cce71adf47aa6564c",
+      "lean_evidence": "908a0f284727a49e8465763e4bf27bc32186aaa03171f042dbe1a6084b0ad1ae",
+      "shared_audit": "cc2bc7152f32392958900378f4672fcf1ec2c6deecaf94a59f4afcdb2a811a11",
+      "input_receipt": "dc6a7865901f6fdd38393ecc89968ebd99fec94c1dd988ebfe5739ce9d5c9481",
+      "rerun_answers": "2f9e5715e848017f9206aa1b6347ca92eb00ddd09ec175acde1aa77feebb82e2",
+      "archive_sums": "7e54d237e1745d62ab328a95b22622278505d081187fb2ff40d981c92dadc861",
+      "axiom_output": "eb6c68c21463352050c98b97ddbc56a7379bfb588bfc9eeb697de00f2eca3874",
+      "build_output": "f279cbbcbbac800f33e53771bf97de3ba471318ad7b50b062bf6a435b7808aca",
+      "source_check": "2a91d41283a0766d66511a8157e050b19dc078ade09cb729ebfdf931ba7ce1fe"
+    },
+    "summary": "The released Lean sources passed a clean build, the axiom audit and one standard replay. Nanoda also passed.",
+    "replay": {
+      "schema": "lean-replay/v1",
+      "source_sha256": "da2b2d594ab9096e7781688c071e8de3ad26fdc3598ccbf79027075c4c0c6952",
+      "toolchain": "leanprover/lean4:v4.37.1",
+      "scope": {
+        "local_modules": 1471,
+        "mapped_declarations": 9701,
+        "modules_sha256": "6580c24d81a3dc21b4cc1d7cae24cd3689cdf50d1f3e68ba31699962a982c7f8",
+        "project_modules": 1462,
+        "targets": [
+          "CovarianceLoss"
+        ]
+      },
+      "proof_files_sha256": "f01d03afe9d7a413f26d8f69de02d777e45f31dbb96b802148f9758b32c31001",
+      "standard": {
+        "command": "pixi run --locked kernels",
+        "exit": 0,
+        "judgement": "accepted",
+        "judgements": {
+          "Lean default": "success"
+        },
+        "report_sha256": "320c54a03221adf2ff37d9db8a6cd1541b9b3cb1a0f1a217fa62e69ff838a410",
+        "sandboxed": true,
+        "steps": {
+          "build_report": "success",
+          "check_axioms": "success",
+          "resolve_dependencies": "success"
+        },
+        "version": "0.1.0"
+      },
+      "prior": {
+        "filename": "multi-kernel.json",
+        "inputs_sha256": "a96e7df4aa4a19d64814d10e791774cb7fba9b172f842cc1ade28e68db1c425e",
+        "manifests": {
+          "pixi.toml": "a0272ede5f3a62766f8c8f140c734c125ac142e95ec0386a65e4241cafc9daa5",
+          "tools/replay.toml": "a05f5f20df740b0a5d949306b69fe8541f2c212d88395063d6777306ac5fa36f"
+        },
+        "sha256": "101195a0622ab2cbc34f667aae29fceb626ef78b7ef1233a42471032a46a214e",
+        "kernels": {
+          "kernels": {
+            "command": "pixi run --locked kernels",
+            "exit": 0,
+            "judgement": "accepted",
+            "judgements": {
+              "Lean default": "success"
+            },
+            "report_sha256": "320c54a03221adf2ff37d9db8a6cd1541b9b3cb1a0f1a217fa62e69ff838a410",
+            "sandboxed": true,
+            "steps": {
+              "build_report": "success",
+              "check_axioms": "success",
+              "resolve_dependencies": "success"
+            },
+            "version": "0.1.0"
+          },
+          "nanoda": {
+            "binary_sha256": "5c34d6124b19dfd23c7d0377b520893cf8adec5c23fa0c809dde9e38eb201ffe",
+            "checked": 514203,
+            "command": "/nanoda /config.json",
+            "config_sha256": "8b3a02319e6473c2710fbe967e76e5f6f32777c8c32cb14380b91984e750db49",
+            "diagnostic": "skipped-sorryAx-declaration",
+            "elapsed_ms": 423608,
+            "exit": 0,
+            "export": {
+              "after_sha256": "bf00b16622dc8ce3d2fbdde5e179ce98b566d50a90f7299ec70946ca85b6d64a",
+              "bytes": 3968974647,
+              "declarations": 514204,
+              "sha256": "bf00b16622dc8ce3d2fbdde5e179ce98b566d50a90f7299ec70946ca85b6d64a"
+            },
+            "inputs_sha256": "a96e7df4aa4a19d64814d10e791774cb7fba9b172f842cc1ade28e68db1c425e",
+            "memory_mib": 32768,
+            "reason": "accepted",
+            "report_sha256": "e9bc69f122e07919e2ad63fc8ba0e71ce249743ceedb5bc61871a206566d891d",
+            "sandboxed": true,
+            "skipped_axioms": [
+              "sorryAx"
+            ],
+            "standard_sha256": "320c54a03221adf2ff37d9db8a6cd1541b9b3cb1a0f1a217fa62e69ff838a410",
+            "status": "passed",
+            "timeout_seconds": 14400,
+            "version": "0.4.31"
+          }
+        }
+      },
+      "source_check_sha256": "2a91d41283a0766d66511a8157e050b19dc078ade09cb729ebfdf931ba7ce1fe",
+      "audit": {
+        "answers_sha256": "2f9e5715e848017f9206aa1b6347ca92eb00ddd09ec175acde1aa77feebb82e2",
+        "distinct": 16736,
+        "observed_axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "queries": 16736
+      },
+      "packaging": {
+        "archive_sha256": "f4b6cf22efcd5701630ad6812a3bbf1a23cdf63230b8e99990987470356e47c0",
+        "archive_sums": "da111c875ef537339fec88095322e0c06b567b46a7592a97345da104d86d6545",
+        "changed": {
+          "README.md": "d4d73de64b88abc5442fd4ad51f459ce49121bc42e70e3f816caacf410cd4d2b",
+          "tools/kernel_checks.py": "99fdfd78b37eb18d2ba80314d3c0400895f8fc4ab66eefdf1857d4ce9e0e1b9d"
+        }
+      },
+      "correspondence_sha256": "b50ac44942a24fd4205dcd068830704b8514309b281e8dbcbc946f440518e898"
+    },
+    "lean_build": {
+      "toolchain": "leanprover/lean4:v4.37.1",
+      "release_tag": "v1.0.0",
+      "archive_sha256": "da2b2d594ab9096e7781688c071e8de3ad26fdc3598ccbf79027075c4c0c6952",
+      "status": "passed",
+      "basis": "mixed",
+      "proof_files_sha256": "f01d03afe9d7a413f26d8f69de02d777e45f31dbb96b802148f9758b32c31001",
+      "archived_build": {
+        "status": "passed",
+        "date": null,
+        "build_jobs": 11662,
+        "modules": 1462,
+        "forbidden_tokens": 0,
+        "warnings_reviewed": null,
+        "source_binding": "The reviewed package input digests cover the formal sources and the shared modules."
+      },
+      "independent_reruns": [
+        {
+          "scope": "released_lean_source_zip",
+          "matches_released_archive": true,
+          "archive_sha256": "da2b2d594ab9096e7781688c071e8de3ad26fdc3598ccbf79027075c4c0c6952",
+          "project_tree_sha256": null,
+          "kernels": [
+            {
+              "command": "pixi run --locked kernels",
+              "exit": 0,
+              "judgement": "accepted",
+              "judgements": {
+                "Lean default": "success"
+              },
+              "report_sha256": "320c54a03221adf2ff37d9db8a6cd1541b9b3cb1a0f1a217fa62e69ff838a410",
+              "sandboxed": true,
+              "steps": {
+                "build_report": "success",
+                "check_axioms": "success",
+                "resolve_dependencies": "success"
+              },
+              "version": "0.1.0",
+              "programs": [
+                "Lean default"
+              ],
+              "result": "all accepted",
+              "axioms": "success"
+            }
+          ],
+          "steps": [
+            "verify-files",
+            "toolchain",
+            "materialize",
+            "check-deps",
+            "build",
+            "audit",
+            "kernels"
+          ],
+          "passed": true,
+          "last_line": "Checked 16735 audit directives and all 9701 mapped declarations.",
+          "note": "Fresh project build with cached dependencies. The optional cache download was unnecessary. The build used the staged archive with identical proof inputs. The distributed archive updates only the packaging and its checksums.",
+          "platform": "linux-x86_64",
+          "system": "Ubuntu 24.04.5 LTS",
+          "date": "2026-12-30",
+          "pixi": "0.78.0",
+          "exit_codes": {
+            "audit": 0,
+            "build": 0,
+            "check-deps": 0,
+            "kernels": 0,
+            "materialize": 0,
+            "toolchain": 0,
+            "verify-files": 0
+          },
+          "build_jobs": 11662
+        }
+      ],
+      "failures": [],
+      "exceptions": [],
+      "summary": "Lake built the released sources on 2026-12-30 using linux-x86_64 and cached dependencies (11,662 build jobs).",
+      "label": "Passed"
+    },
+    "axiom_audit": {
+      "toolchain": "leanprover/lean4:v4.37.1",
+      "release_tag": "v1.0.0",
+      "archive_sha256": "da2b2d594ab9096e7781688c071e8de3ad26fdc3598ccbf79027075c4c0c6952",
+      "status": "passed",
+      "basis": "mixed",
+      "approved_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "observed_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "unapproved_axioms": [],
+      "sorry_count": 0,
+      "matches_released_archive": true,
+      "checked_scope": {
+        "audited_declarations": 19885,
+        "project_constants_total": 26752,
+        "explicit_audit_directives": 16735,
+        "shared_probability_constants": 22,
+        "mapped_declarations": 9701,
+        "additional_queries": 1,
+        "summary": "The archived audit examined 19,885 declarations. The reader links 9,701 distinct declarations.",
+        "queries": 16736,
+        "distinct_queried_declarations": 16736
+      },
+      "exceptions": [],
+      "failures": [],
+      "summary": "All 16,736 queries for 16,736 distinct declarations matched the reviewed axiom lists, including every mapped declaration.",
+      "label": "Passed"
+    },
+    "public_actions": {
+      "matched": false,
+      "status": "not_run",
+      "run_url": null,
+      "workflow": "paper-lean-check.yml",
+      "commit_sha": null,
+      "archive_sha256": "da2b2d594ab9096e7781688c071e8de3ad26fdc3598ccbf79027075c4c0c6952",
+      "release_version": "v1.0.0",
+      "runner": null,
+      "note": "No public Actions receipt is recorded for this archive."
+    }
+  },
+  "epistemic_distinction": {
+    "machine_kernel": "Lean checks each formal proof against its formal statement. The axiom audit follows dependencies and checks the axioms they use. A definition is checked for well-formedness. A hypothesis is assumed.",
+    "correspondence_review": "Matching the mathematical meaning of the printed and formal statements requires judgment. AI systems compared the texts separately from the formalization. The kernel cannot establish that match."
+  },
+  "limitations": [
+    "The hypotheses are inputs to the results. The open questions in CL-P001 are excluded."
+  ],
+  "declaration_highlights": [
+    {
+      "id": "CL-023",
+      "status": "verified",
+      "label": "Theorem 3.3",
+      "labels": {
+        "reading": "Theorem 3.3",
+        "article": "Theorem 3.3"
+      },
+      "name": "CovarianceLoss.PrintedForms.past_occupation_and_empirical_equivalence",
+      "role": "statement",
+      "path": "CovarianceLoss/PrintedForms/PastOccupation.lean",
+      "line": 299,
+      "href": "../v1.0.0/reader/#lean-CL-023"
+    },
+    {
+      "id": "CL-024",
+      "status": "assumption",
+      "label": "display (3.7)",
+      "labels": {
+        "reading": "display (3.7)",
+        "article": "display (3.7)"
+      },
+      "name": "CovarianceLoss.GaussianInterval.nextMean",
+      "role": "definition",
+      "path": "CovarianceLoss/GaussianInterval/PrefixMartingale.lean",
+      "line": 149,
+      "href": "../v1.0.0/reader/#lean-CL-024"
+    },
+    {
+      "id": "CL-134",
+      "status": "verified",
+      "label": "Lemma B.2",
+      "labels": {
+        "reading": "Lemma B.2",
+        "supplement": "Lemma B.2"
+      },
+      "name": "CovarianceLoss.Interior.centering_vanishing_displacement",
+      "role": "statement",
+      "path": "CovarianceLoss/Interior/VanishingDisplacement.lean",
+      "line": 479,
+      "href": "../v1.0.0/reader/#lean-CL-134"
+    }
+  ],
+  "reproduce": [
+    "unzip covariance-loss-lean-v1.0.0.zip -d lean-source",
+    "cd lean-source",
+    "pixi run --locked verify-files",
+    "pixi run --locked materialize",
+    "pixi run --locked check-deps",
+    "pixi run --locked cache",
+    "pixi run --locked build",
+    "pixi run --locked audit",
+    "pixi run --locked kernels"
+  ],
+  "software_doi": "10.5281/zenodo.25765220",
+  "reports": {
+    "build_record": {
+      "filename": "build-record.txt",
+      "rel_url": "build-record.txt",
+      "title": "Lean build record",
+      "media_type": "text/plain; charset=utf-8",
+      "sha256": "98b20acdaf2643d35d0bc8640d84a24be87e2b9a0f9911d5b8be27cce33f5ea5",
+      "bytes": 1381
+    },
+    "axiom_audit": {
+      "filename": "axiom-audit-report.txt",
+      "rel_url": "axiom-audit-report.txt",
+      "title": "Axiom audit report",
+      "media_type": "text/plain; charset=utf-8",
+      "sha256": "85580e98cb6d9bf142ee7553775f6341112fb3aebdd66de82dd331e9862a1032",
+      "bytes": 1999
+    }
+  }
+}

@@ -1,0 +1,104 @@
+--- a/ProbabilityApproximation/ChenShao/UniformBerryEsseen.lean
++++ b/ProbabilityApproximation/ChenShao/UniformBerryEsseen.lean
+@@ -23,4 +23,8 @@
+ 
+ namespace ProbabilityTheory
++
++private lemma measurableAbsReal {A : Type*} [MeasurableSpace A] {Y : A → ℝ}
++    (hY : Measurable Y) : Measurable fun x => |Y x| := by
++  simpa only [Real.norm_eq_abs] using hY.norm
+ 
+ variable {ι Ω : Type*} [Fintype ι] [MeasurableSpace Ω]
+@@ -60,6 +64,6 @@
+   set s1 : Set Ω := {ω | 1 < |X i ω|}
+   set s2 : Set Ω := {ω | |X i ω| ≤ 1}
+-  have hset1 : MeasurableSet s1 := measurableSet_lt measurable_const (hX i).abs
+-  have hset2 : MeasurableSet s2 := measurableSet_le (hX i).abs measurable_const
++  have hset1 : MeasurableSet s1 := measurableSet_lt measurable_const (measurableAbsReal (hX i))
++  have hset2 : MeasurableSet s2 := measurableSet_le (measurableAbsReal (hX i)) measurable_const
+   have hInd1 :
+       (fun ω => if 1 < |X i ω| then (X i ω) ^ 2 else 0) =
+@@ -731,5 +735,5 @@
+   have hIntt : Integrable (fun t => |t| * kernelDensityFwd ξ t) := by
+     refine hIntξ.mono' ?_ ?_
+-    · exact measurable_id.abs.aestronglyMeasurable.mul
++    · exact (measurableAbsReal measurable_id).aestronglyMeasurable.mul
+         (integrable_kernelDensityFwd ξ).aestronglyMeasurable
+     · filter_upwards with t
+@@ -801,5 +805,5 @@
+   have hindep_abs :
+       IndepFun (fun ω => |leaveOneOut X i ω|) (fun ω => |X i ω| ^ 3) μ :=
+-    hInd.comp measurable_id.abs (measurable_id.abs.pow_const 3)
++    hInd.comp (measurableAbsReal measurable_id) ((measurableAbsReal measurable_id).pow_const 3)
+   have hprod :
+       ∫ ω, |leaveOneOut X i ω| * |X i ω| ^ 3 ∂μ =
+@@ -938,5 +942,5 @@
+   have h2 : Integrable (fun t => |t| * kernelDensityFwd ξ t) := by
+     refine h1.mono' ?_ ?_
+-    · exact measurable_id.abs.aestronglyMeasurable.mul
++    · exact (measurableAbsReal measurable_id).aestronglyMeasurable.mul
+         (integrable_kernelDensityFwd ξ).aestronglyMeasurable
+     · filter_upwards with t
+@@ -1137,5 +1141,5 @@
+       (fun p : Ω × ℝ => (|X i p.1| + |p.2|) * kernelDensityFwd (X i p.1) p.2)
+       (μ.prod volume) :=
+-    ((((hXmeas.comp measurable_fst).abs.add measurable_snd.abs).mul
++    ((((measurableAbsReal (hXmeas.comp measurable_fst)).add (measurableAbsReal measurable_snd)).mul
+       (measurable_kernelDensityFwd_pair i hXmeas))).aestronglyMeasurable
+   rw [integrable_prod_iff hsm]
+@@ -1507,5 +1511,5 @@
+   have hindep_abs :
+       IndepFun (fun ω => |leaveOneOut X i ω|) (fun ω => |X i ω| ^ 3) μ :=
+-    hInd.comp measurable_id.abs (measurable_id.abs.pow_const 3)
++    hInd.comp (measurableAbsReal measurable_id) ((measurableAbsReal measurable_id).pow_const 3)
+   have hprod_int := hindep_abs.integrable_mul hW hX3
+   set M : ℝ := sqrt (2 * π) / 2
+@@ -1784,10 +1788,10 @@
+   have hsm : AEStronglyMeasurable
+       (fun p : Ω × ℝ => |p.2| * kernelDensityFwd (X i p.1) p.2) (μ.prod volume) :=
+-    (measurable_snd.abs.mul (measurable_kernelDensityFwd_pair i hXmeas)).aestronglyMeasurable
++    ((measurableAbsReal measurable_snd).mul (measurable_kernelDensityFwd_pair i hXmeas)).aestronglyMeasurable
+   have hmaj : Integrable
+       (fun p : Ω × ℝ => |X i p.1| * kernelDensityFwd (X i p.1) p.2) (μ.prod volume) := by
+     have hsm' : AEStronglyMeasurable
+         (fun p : Ω × ℝ => |X i p.1| * kernelDensityFwd (X i p.1) p.2) (μ.prod volume) :=
+-      ((hXmeas.abs.comp measurable_fst).mul
++      (((measurableAbsReal hXmeas).comp measurable_fst).mul
+         (measurable_kernelDensityFwd_pair i hXmeas)).aestronglyMeasurable
+     rw [integrable_prod_iff hsm']
+@@ -2002,5 +2006,5 @@
+     have hindep_abs :
+         IndepFun (fun ω => |leaveOneOut X i ω|) (fun ω => |X i ω|) μ :=
+-      hInd.comp measurable_id.abs measurable_id.abs
++      hInd.comp (measurableAbsReal measurable_id) (measurableAbsReal measurable_id)
+     have hWX := hindep_abs.integrable_mul hWabs hAbsX
+     have hMaj : Integrable
+@@ -2029,6 +2033,5 @@
+               M * ∫ ω, |X i ω| ∂μ := by
+           rw [integral_add (by
+-                convert hWX.const_mul 2 using 1
+-                ext ω; rfl) (hAbsX.const_mul M), integral_const_mul,
++                exact hWX.const_mul 2) (hAbsX.const_mul M), integral_const_mul,
+             integral_const_mul]
+         _ = 2 * ((∫ ω, |leaveOneOut X i ω| ∂μ) * ∫ ω, |X i ω| ∂μ) +
+@@ -2113,5 +2116,5 @@
+       have h2 : Integrable (fun t => |t| * kernelDensityFwd ξ t) := by
+         refine ((integrable_kernelDensityFwd ξ).const_mul (|ξ|)).mono' ?_ ?_
+-        · exact measurable_id.abs.aestronglyMeasurable.mul
++        · exact (measurableAbsReal measurable_id).aestronglyMeasurable.mul
+             (integrable_kernelDensityFwd ξ).aestronglyMeasurable
+         · filter_upwards with t
+@@ -2178,5 +2181,5 @@
+   have hindep3 :
+       IndepFun (fun ω => |leaveOneOut X i ω|) (fun ω => |X i ω| ^ 3) μ :=
+-    hInd.comp measurable_id.abs (measurable_id.abs.pow_const 3)
++    hInd.comp (measurableAbsReal measurable_id) ((measurableAbsReal measurable_id).pow_const 3)
+   have hW3 := hindep3.integrable_mul hWabs (h3 i)
+   have hMaj_int : Integrable
+@@ -2734,5 +2737,5 @@
+   have hXt : Integrable (fun ω => |X i ω - t|) μ := by
+     refine (hAbsX.add (integrable_const |t|)).mono' ?_ ?_
+-    · exact ((hXmeas i).sub_const t).abs.aestronglyMeasurable
++    · exact (measurableAbsReal ((hXmeas i).sub_const t)).aestronglyMeasurable
+     · filter_upwards with ω
+       have : |X i ω - t| ≤ |X i ω| + |t| := abs_sub _ _

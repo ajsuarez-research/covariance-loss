@@ -1,0 +1,31 @@
+# Frequentist Calibration of Martingale Posteriors: The Limits of Predictive Smoothing
+
+> When do correct coverage and efficient interval width force first-order agreement with the Bayesian bootstrap?
+
+[Paper and downloads](https://research.ajsuarez.com/covariance-loss/) · [Interactive Lean reader v1.0.0](https://research.ajsuarez.com/covariance-loss/v1.0.0/reader/) · [Code and proofs on GitHub](https://github.com/ajsuarez-research/covariance-loss)
+
+## Citations
+
+- Preprint DOI (reserved) · 10.5281/zenodo.25766135
+- Reproducibility archive v1.0.0 DOI (reserved) · 10.5281/zenodo.25765220
+- [Both BibTeX entries](citations.bib)
+
+## Paper
+
+- [Complete preprint](paper.md): Start here for the text, proofs, references and stable statement IDs.
+- [Preprint PDF](reading.pdf): Use this edition for preprint page numbers.
+- [Main paper](main.md) and [supplement](supplement.md): These use the split edition’s numbering.
+- [Complete LaTeX source](preprint-tex.zip)
+- [Main and supplement LaTeX sources](main-supplement-tex.zip)
+- [Numerical supplement](numerical-supplement.zip): Reproduce the figures and numerical checks.
+
+## Formalization
+
+- [Printed reference index](lookup.json): Map a printed theorem or page in either edition to a statement ID.
+- [Correspondence](v1.0.0/reader/correspondence.json): Check the exact statement, edition, hypotheses, dependencies and qualifications for each ID.
+- [Lean declarations](v1.0.0/reader/declarations.json)
+- [Lean proof text](v1.0.0/reader/proofs.json)
+- [Verification record](verification/verification-record.json): Lean checks the formal proofs; mathematical correspondence with the printed paper is reviewed separately.
+- [Standard + Nanoda replay report](verification/multi-kernel.json): Scrubbed replay report (lean-multi-kernel/v2) recording the standard replay of the recipient archive and the separate Nanoda attempt (distinct from routine CI’s standard-only policy).
+- [Lean software archive](v1.0.0/covariance-loss-lean-v1.0.0.zip)
+- [Licenses](LICENSES.md): The paper and the software have different terms.

@@ -1,0 +1,350 @@
+{
+  "schema": "research-preview/v1",
+  "mode": "standalone",
+  "paper_root": true,
+  "private_preview": false,
+  "base_url": "https://research.ajsuarez.com/covariance-loss/",
+  "papers": [
+    {
+      "id": "covariance-loss",
+      "title": "Frequentist Calibration of Martingale Posteriors: The Limits of Predictive Smoothing",
+      "date": "December 2026",
+      "release_date": "2026-12-29",
+      "release_version": "v1.0.0",
+      "archived_versions": [],
+      "page": "index.html",
+      "page_bytes": 19283,
+      "verification_page": "verification/index.html",
+      "verification_record": "verification/verification-record.json",
+      "build_record": "verification/build-record.txt",
+      "axiom_audit_report": "verification/axiom-audit-report.txt",
+      "markdown_files": [
+        "main.md",
+        "paper.md",
+        "supplement.md"
+      ],
+      "reader": "v1.0.0/reader/index.html",
+      "reader_files": 12,
+      "reader_bytes": 33905975,
+      "lean_source_zip": "v1.0.0/covariance-loss-lean-v1.0.0.zip",
+      "offline_reader_zip": "v1.0.0/offline-lean-reader.zip",
+      "numerical_supplement_zip": "numerical-supplement.zip",
+      "citations_bib": "citations.bib",
+      "llms_txt": "llms.txt",
+      "editions": [
+        {
+          "key": "reading",
+          "name": "Complete preprint",
+          "pdf": "reading.pdf",
+          "pages": 108,
+          "pdf_sha256": "a8d5293627ecf2d8b764e81ebe09cc7656b242c056db97a63290db41a97220d9"
+        },
+        {
+          "key": "article",
+          "name": "Main paper",
+          "pdf": "article.pdf",
+          "pages": 25,
+          "pdf_sha256": "12325056d2869ed4f013ff56935a93b59fe98548763a2ce5f41bf5ff5facf23d"
+        },
+        {
+          "key": "supplement",
+          "name": "Supplement",
+          "pdf": "supplement.pdf",
+          "pages": 87,
+          "pdf_sha256": "b4d603b222cce1f3b17fd321a1eea3ee40fa63e483886b7231b05823ee1d842a"
+        }
+      ],
+      "tex_sources": {
+        "preprint": {
+          "key": "preprint",
+          "label": "Preprint TeX",
+          "filename": "preprint-tex.zip",
+          "path": "preprint-tex.zip",
+          "sha256": "6525a8962127a3b64c0eea3392b3f8db522ab22eacc998204e50eb5883b3d78e",
+          "bytes": 187818,
+          "file_count": 7,
+          "edition_keys": [
+            "reading"
+          ],
+          "drivers": [
+            "covariance-loss-smoothed-martingale-posteriors.tex"
+          ],
+          "rebuild_verified": true
+        },
+        "split": {
+          "key": "split",
+          "label": "Main + supplement TeX",
+          "filename": "main-supplement-tex.zip",
+          "path": "main-supplement-tex.zip",
+          "sha256": "231a73fb8667124213d9c6992b73eda529d967a84077fc239d938ce64c95c652",
+          "bytes": 202270,
+          "file_count": 10,
+          "edition_keys": [
+            "article",
+            "supplement"
+          ],
+          "drivers": [
+            "covariance-loss-main-preprint.tex",
+            "covariance-loss-supplement-preprint.tex"
+          ],
+          "rebuild_verified": true
+        }
+      },
+      "license_file": "LICENSE-PAPER.txt",
+      "lookup_entries": 265,
+      "counts": {
+        "items": 264,
+        "verified": 222,
+        "definitions": 0,
+        "assumptions": 17,
+        "conventions": 0,
+        "not_separate": 0,
+        "passages": 1,
+        "declarations": 9701,
+        "audited_declarations": 19885,
+        "excluded_total": 1
+      },
+      "multi_kernel_report": "verification/multi-kernel.json"
+    }
+  ],
+  "file_count": 59,
+  "total_bytes": 57861435,
+  "files": {
+    "LICENSE": {
+      "sha256": "b40930bbcf80744c86c46a12bc9da056641d722716c378f5659b9e555ef833e1",
+      "bytes": 11357
+    },
+    "LICENSE-PAPER.txt": {
+      "sha256": "729e141e8b89ab70a991b4b7484aaad297846eed478b00465fa02a71a19eda3e",
+      "bytes": 762
+    },
+    "LICENSES.md": {
+      "sha256": "e1e107a71c49db02e4cd970c24e2d8b22750aa6085c0898ee08b8a593196d86d",
+      "bytes": 2458
+    },
+    "THIRD_PARTY_NOTICES.md": {
+      "sha256": "1b644e580d1dcbe88e42d8136d012cec6495dad58dc7ed910b5955e8c83662c1",
+      "bytes": 5493
+    },
+    "article.pdf": {
+      "sha256": "12325056d2869ed4f013ff56935a93b59fe98548763a2ce5f41bf5ff5facf23d",
+      "bytes": 522460
+    },
+    "assets/STIXTwoMath-Regular.woff2": {
+      "sha256": "094191335def3f0452c81ec0713cfc2f29bb6af8cecbf79b60881fbf2db97562",
+      "bytes": 551908
+    },
+    "assets/favicon.svg": {
+      "sha256": "17eab7433bd064bb7ed9360dd29c9e7657c1c45db7cbc98b9efd019df2e4f67b",
+      "bytes": 344
+    },
+    "assets/portrait.jpg": {
+      "sha256": "a9138de67061b1435021cc54a54b113583e6a81ea8d223e6ec0abd586ae122d6",
+      "bytes": 3666
+    },
+    "assets/raleway-regular.woff2": {
+      "sha256": "1c21dd409e977f176ae963b5510fbdd57669e9861fff9f5d9a46b6fc73f430fa",
+      "bytes": 13160
+    },
+    "assets/reader-layout.css": {
+      "sha256": "4da210d9d45c279969909c3f430516838df930575667c2572e43075460f49d3b",
+      "bytes": 12725
+    },
+    "assets/reader-preview.css": {
+      "sha256": "9db09849a9be1909f0c95c64a9d28f11a1a7835566fbc642e7c79ab2317a1d87",
+      "bytes": 219
+    },
+    "assets/site.css": {
+      "sha256": "ceb519d7207b598125dec3a30b8bd7648b10167a7c02bca7835da7caa61e4772",
+      "bytes": 39082
+    },
+    "assets/site.js": {
+      "sha256": "c8aac655e23536165cebfd35e536e3f572ffd4a28b293452db51f69fffb13774",
+      "bytes": 63598
+    },
+    "assets/social-preview.png": {
+      "sha256": "f18bf7fdfca7b1518aa452e75c5ded08c44327a3a851a28659eb3b25d2030abb",
+      "bytes": 203970
+    },
+    "assets/waterfall.jpg": {
+      "sha256": "476c70e10c1e23eabefb059c4ce24bf4f4ca9a3afbdc6a8c686459f75aa6b5f1",
+      "bytes": 21194
+    },
+    "citations.bib": {
+      "sha256": "5c91eb8f8b5d0fe2af564322acbf0cf6e2bddc519fef0728701a6d0027e44789",
+      "bytes": 629
+    },
+    "index.html": {
+      "sha256": "0400cdf3291de5477722b4bca8928d48d5a3c5c3c93e92cc3d9197d02cdd5a12",
+      "bytes": 19283
+    },
+    "licenses/apache-2.0.txt": {
+      "sha256": "b40930bbcf80744c86c46a12bc9da056641d722716c378f5659b9e555ef833e1",
+      "bytes": 11357
+    },
+    "licenses/brownian-motion-license.txt": {
+      "sha256": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4",
+      "bytes": 11357
+    },
+    "licenses/cutfast-license.txt": {
+      "sha256": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4",
+      "bytes": 11357
+    },
+    "licenses/formalslt-license.txt": {
+      "sha256": "54580b56f18296a6f31d6990a8be87dcf9a2835715195c1f7e038cb975ccec4d",
+      "bytes": 1073
+    },
+    "licenses/lean-license.txt": {
+      "sha256": "8b28515ffffc5c0fe2807d8ae3735b00b324d9b7ce807dd63ff6ac8922fbce7e",
+      "bytes": 9160
+    },
+    "licenses/mathlib-license.txt": {
+      "sha256": "b40930bbcf80744c86c46a12bc9da056641d722716c378f5659b9e555ef833e1",
+      "bytes": 11357
+    },
+    "licenses/probability-approximation-license.txt": {
+      "sha256": "d0a03323f975223a9215a05107430cd0b3497273c27f8a43e4d59f360abe3952",
+      "bytes": 11326
+    },
+    "licenses/raleway-ofl-1.1.txt": {
+      "sha256": "83c8d790ab9cc17cedf789a4aff77257048fc85fe703cb0aa292ea626cca5db5",
+      "bytes": 4487
+    },
+    "licenses/statlean-license.txt": {
+      "sha256": "d5945fe0f38866a919940212b0e3b5b0c30629b923c3e26dcce026571a29cd93",
+      "bytes": 10615
+    },
+    "licenses/statlib-license.txt": {
+      "sha256": "ac442c62527061d474c69e91838b82f0766f5c442dd9512f0b02ff9aff1b07ea",
+      "bytes": 11280
+    },
+    "licenses/stix-two-math-ofl-1.1.txt": {
+      "sha256": "0c8825913b60d858aacdb33c4ca6660a7d64b0d6464702efbb19313f5765861a",
+      "bytes": 4519
+    },
+    "llms.txt": {
+      "sha256": "86de24e7f5922469272fcabd49de642827bcd71c47b1f4e12c6b2c8689b13306",
+      "bytes": 2074
+    },
+    "lookup.json": {
+      "sha256": "e8490ec238f7ddb9faab26d29901fbf1faff983f33781c61057c39943ef18419",
+      "bytes": 114199
+    },
+    "main-supplement-tex.zip": {
+      "sha256": "231a73fb8667124213d9c6992b73eda529d967a84077fc239d938ce64c95c652",
+      "bytes": 202270
+    },
+    "main.md": {
+      "sha256": "a255ba1ac5885c094f479a1cc07707d1cb5fc62bfb030ee39915f2ad9d675a1a",
+      "bytes": 130093
+    },
+    "numerical-supplement.zip": {
+      "sha256": "3237788d5dd21fcdb3c98706075ca3818fa0e80a14dddc5b6423195c1697d1ad",
+      "bytes": 71351
+    },
+    "paper.md": {
+      "sha256": "8eb2ebf0d443db9ea83ca4883dca4758b6e75f06c42b4249d88e74e498ccbc06",
+      "bytes": 571781
+    },
+    "preprint-tex.zip": {
+      "sha256": "6525a8962127a3b64c0eea3392b3f8db522ab22eacc998204e50eb5883b3d78e",
+      "bytes": 187818
+    },
+    "reading.pdf": {
+      "sha256": "a8d5293627ecf2d8b764e81ebe09cc7656b242c056db97a63290db41a97220d9",
+      "bytes": 1295108
+    },
+    "robots.txt": {
+      "sha256": "84b5c0e8f4b081075628725d3b05b7ba2da784512f7851fbf193514947931ecc",
+      "bytes": 90
+    },
+    "sitemap.xml": {
+      "sha256": "eada75d68517209eacc61cd5481a1238b2633fb0aafba2754235c2eb18923e8b",
+      "bytes": 473
+    },
+    "supplement.md": {
+      "sha256": "400f9b01cf2ede78ff4e0a9f2b9f8ad3463fa8bfc275494991c13fc609b21c55",
+      "bytes": 444387
+    },
+    "supplement.pdf": {
+      "sha256": "b4d603b222cce1f3b17fd321a1eea3ee40fa63e483886b7231b05823ee1d842a",
+      "bytes": 1105339
+    },
+    "v1.0.0/covariance-loss-lean-v1.0.0.zip": {
+      "sha256": "da2b2d594ab9096e7781688c071e8de3ad26fdc3598ccbf79027075c4c0c6952",
+      "bytes": 4826295
+    },
+    "v1.0.0/offline-lean-reader.zip": {
+      "sha256": "106969e91cb6017e9e4a9e3eb27b89a9cfa0c1e47359fa126927ea14d6f7eb20",
+      "bytes": 13188236
+    },
+    "v1.0.0/reader/STIXTwoMath-OFL.txt": {
+      "sha256": "0c8825913b60d858aacdb33c4ca6660a7d64b0d6464702efbb19313f5765861a",
+      "bytes": 4519
+    },
+    "v1.0.0/reader/STIXTwoMath-Regular.woff2": {
+      "sha256": "094191335def3f0452c81ec0713cfc2f29bb6af8cecbf79b60881fbf2db97562",
+      "bytes": 551908
+    },
+    "v1.0.0/reader/correspondence.json": {
+      "sha256": "5faa623ac5879fd04b5787b5e30e2469c8a201aa8bc3aeb53a9a78e06623364b",
+      "bytes": 12134556
+    },
+    "v1.0.0/reader/declarations.json": {
+      "sha256": "9895981507a2669c82cdcfcb19528096d24ea3a364a2f6415e5511f33a38f2ed",
+      "bytes": 9576926
+    },
+    "v1.0.0/reader/figures/occupation-coverage.pdf": {
+      "sha256": "191e94e549dc1c893d456da0ca0575b812a4f7a70517f33432969710e608fc43",
+      "bytes": 19473
+    },
+    "v1.0.0/reader/figures/occupation-coverage.png": {
+      "sha256": "544a663597e59db64749141810963711a842bef23767798543375ff782a7124f",
+      "bytes": 44143
+    },
+    "v1.0.0/reader/index.html": {
+      "sha256": "3dad22cb87d8d1648597a3558a341889c529468cef180661ff39ab96d0bb8653",
+      "bytes": 4145493
+    },
+    "v1.0.0/reader/lean-reader.css": {
+      "sha256": "a4aa57ddff29359dc59803cbca5647204d2e54971ca399e3500f98142c9f81d9",
+      "bytes": 45837
+    },
+    "v1.0.0/reader/lean-reader.js": {
+      "sha256": "a2b5425157705a311090eb5fc4f8f13f049462cf3ddab2305db312983098d229",
+      "bytes": 235254
+    },
+    "v1.0.0/reader/proofs.json": {
+      "sha256": "36470393d3333c1257784563c85b451e14bc529047150c5fc44063690907955e",
+      "bytes": 7129841
+    },
+    "v1.0.0/reader/reading.css": {
+      "sha256": "e9d99cbae93cb20e692bff25c4c4cc300c7d4785d1c08b0ebb85f6da93446965",
+      "bytes": 9391
+    },
+    "v1.0.0/reader/style.css": {
+      "sha256": "f6b5df62e9cb7b1c20bd804b1c55969fdd548356dad7d7ce0bfaf9b079a20a1e",
+      "bytes": 8634
+    },
+    "verification/axiom-audit-report.txt": {
+      "sha256": "85580e98cb6d9bf142ee7553775f6341112fb3aebdd66de82dd331e9862a1032",
+      "bytes": 1999
+    },
+    "verification/build-record.txt": {
+      "sha256": "98b20acdaf2643d35d0bc8640d84a24be87e2b9a0f9911d5b8be27cce33f5ea5",
+      "bytes": 1381
+    },
+    "verification/index.html": {
+      "sha256": "2d33e4b3ef062a9c767a1bce4d3f28368cc25c16dcb0c5c38d9fe467a6de0829",
+      "bytes": 33883
+    },
+    "verification/multi-kernel.json": {
+      "sha256": "101195a0622ab2cbc34f667aae29fceb626ef78b7ef1233a42471032a46a214e",
+      "bytes": 187180
+    },
+    "verification/verification-record.json": {
+      "sha256": "332ca84c0a76d5109a2b67caff203b649753629a18a15652783e5770cb1faeb6",
+      "bytes": 21307
+    }
+  }
+}

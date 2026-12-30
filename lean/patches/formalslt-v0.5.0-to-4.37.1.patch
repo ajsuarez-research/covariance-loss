@@ -1,0 +1,26 @@
+diff --git a/lakefile.lean b/lakefile.lean
+index e08ef36..6b5f307 100644
+--- a/lakefile.lean
++++ b/lakefile.lean
+@@ -9,7 +9,7 @@
+   -- Sauer-Shelah, VC-style sample complexity, ERM generalization.
+ 
+ require mathlib from git
+-  "https://github.com/leanprover-community/mathlib4.git" @ "v4.32.2"
++  "https://github.com/leanprover-community/mathlib4.git" @ "v4.37.1"
+ 
+ meta if get_config? env == some "dev" then
+   require «doc-gen4» from git
+@@ -17,4 +17,5 @@
+ 
+ @[default_target]
+ lean_lib FormalSLT where
++  allowNonModules := true
+   roots := #[`FormalSLT]
+diff --git a/lean-toolchain b/lean-toolchain
+index 0ec5999..67dcc13 100644
+--- a/lean-toolchain
++++ b/lean-toolchain
+@@ -1 +1 @@
+-leanprover/lean4:v4.32.2
++leanprover/lean4:v4.37.1

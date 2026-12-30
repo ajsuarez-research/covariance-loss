@@ -1,0 +1,30 @@
+[workspace]
+name = "covariance-loss-lean"
+channels = ["conda-forge"]
+platforms = [{ name = "linux-64-glibc-2-27", platform = "linux-64", glibc = "2.27" }, "osx-arm64"]
+
+[dependencies]
+python = ">=3.11,<3.14"
+ca-certificates = "*"
+git = ">=2.40"
+curl = ">=8"
+zstd = ">=1.5"
+tar = ">=1.34"
+coreutils = ">=9"
+patch = ">=2.7"
+diffutils = ">=3.8"
+rsync = ">=3.2"
+
+
+[tasks]
+verify-files = "python tools/check_axioms.py --files"
+materialize = "python tools/materialize.py --deps-dir deps"
+check-deps = "python tools/materialize.py --deps-dir deps --check-only"
+toolchain = "bash tools/with-lean.sh lean --version"
+cache = "bash tools/with-lean.sh lake exe cache get"
+build = "bash tools/with-lean.sh lake build"
+audit = "python tools/check_axioms.py"
+
+[target.linux-64.tasks]
+kernels = "python tools/kernel_checks.py kernels"
+kernels-paranoid = "python tools/kernel_checks.py kernels-paranoid"

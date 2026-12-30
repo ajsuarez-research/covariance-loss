@@ -1,0 +1,10 @@
+--- a/lakefile.lean
++++ b/lakefile.lean
+@@ -27,6 +27,7 @@
+ @[default_target]
+ lean_lib «StatLean» where
+   allowNonModules := true
++  moreLeanArgs := #["-DmaxHeartbeats=1000000"]
+   -- add any library configuration options here
+ 
+ -- Dependency-graph extractor for the website (see `Scripts/ExtractDeps.lean`).

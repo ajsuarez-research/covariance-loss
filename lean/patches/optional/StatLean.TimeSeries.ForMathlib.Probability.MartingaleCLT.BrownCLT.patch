@@ -1,0 +1,9 @@
+--- a/StatLean/TimeSeries/ForMathlib/Probability/MartingaleCLT/BrownCLT.lean
++++ b/StatLean/TimeSeries/ForMathlib/Probability/MartingaleCLT/BrownCLT.lean
+@@ -720,6 +720,4 @@
+     rw [Complex.ofReal_exp]
+     congr 1
+-    push_cast
+-    ring
+   have hfinal : Tendsto (fun n => ∫ ω, Complex.exp (Complex.I * (u * mdsRowSum k X n ω : ℝ)) ∂μ)
+       atTop (𝓝 (Complex.exp (-(u ^ 2 * σ2 / 2 : ℝ)))) := by

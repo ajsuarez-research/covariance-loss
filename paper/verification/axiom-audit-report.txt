@@ -1,0 +1,39 @@
+Axiom audit · Passed
+Frequentist Calibration of Martingale Posteriors: The Limits of Predictive Smoothing
+v1.0.0 · 2026-12-29 · leanprover/lean4:v4.37.1
+covariance-loss-lean-v1.0.0.zip  SHA-256
+da2b2d594ab9096e7781688c071e8de3ad26fdc3598ccbf79027075c4c0c6952
+
+All 16,736 queries for 16,736 distinct declarations matched the reviewed axiom lists,
+including every mapped declaration.
+
+Allowed axioms · Classical.choice, Quot.sound, propext
+AxiomAudit.lean has 16,735 explicit queries. The archive adds one query for mapped
+names.
+Observed axioms · Classical.choice, Quot.sound, propext
+No unapproved axiom or sorryAx occurred in the queried dependencies.
+The 2026-12-30 rebuild used Ubuntu 24.04.5 LTS and Pixi 0.78.0. We compared each answer,
+in order, with the earlier compiled evidence. The archive checker also compares every
+mapped answer with manifest.json.
+
+Earlier project audit
+The inventory lists 26,752 project constants, including generated constants. The review
+checked the dependencies of 19,885 declarations for missing or unsafe constants and for
+axioms outside the allowed list.
+A separate check covered 22 constants from shared Probability modules.
+
+Coverage and limits
+The 239 records cover 222 verified statements and 17 hypotheses. The separately assessed
+passage on open questions is excluded. The mapping links 9,701 distinct declarations.
+The hypotheses are inputs to the results. The open questions in CL-P001 are excluded.
+Excluded passages · CL-P001
+
+Lean checks each formal proof against its formal statement. The axiom audit follows
+dependencies and checks the axioms they use. A definition is checked for
+well-formedness. A hypothesis is assumed.
+Matching the mathematical meaning of the printed and formal statements requires
+judgment. AI systems compared the texts separately from the formalization. The kernel
+cannot establish that match.
+
+For the setup and commands, see build-record.txt. The audit command writes the
+declaration answers to rebuilt/axioms.txt.

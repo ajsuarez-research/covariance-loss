@@ -1,0 +1,18 @@
+--- a/StatLean/AsymptoticStatistics/ForMathlib/Contiguity.lean
++++ b/StatLean/AsymptoticStatistics/ForMathlib/Contiguity.lean
+@@ -3089,6 +3089,6 @@
+     intro k
+     have hSmeas : MeasurableSet {x : ℝ | x < 0 ∨ 2 < x} :=
+-      (measurableSet_lt measurable_id measurable_const).union
+-        (measurableSet_lt measurable_const measurable_id)
++      (measurableSet_lt measurable_id (measurable_const (a := (0:ℝ)))).union
++        (measurableSet_lt (measurable_const (a := (2:ℝ))) measurable_id)
+     rw [hLW_def, Measure.map_apply (hW_meas k) hSmeas]
+     have : (∀ᵐ ω ∂(μ k), ω ∉ W k ⁻¹' {x : ℝ | x < 0 ∨ 2 < x}) := by
+@@ -3202,5 +3202,5 @@
+   have hLW_lim_supp : LW_lim {x : ℝ | x < 0 ∨ 2 < x} = 0 := by
+     have hSopen : IsOpen {x : ℝ | x < 0 ∨ 2 < x} :=
+-      (isOpen_lt continuous_id continuous_const).union (isOpen_lt continuous_const continuous_id)
++      (isOpen_lt continuous_id (continuous_const (y := (0:ℝ)))).union (isOpen_lt (continuous_const (y := (2:ℝ))) continuous_id)
+     set PMW : ℕ → ProbabilityMeasure ℝ := fun j => ⟨LW (ρ j), hLW_prob (ρ j)⟩ with hPMW_def
+     have h_tend : Tendsto PMW atTop (𝓝 (⟨LW_lim, hLW_lim_prob⟩ : ProbabilityMeasure ℝ)) :=

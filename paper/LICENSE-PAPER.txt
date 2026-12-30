@@ -1,0 +1,4 @@
+Frequentist Calibration of Martingale Posteriors: The Limits of Predictive Smoothing · Preprint edition · December 2026 · v1.0.0 · https://research.ajsuarez.com/covariance-loss/
+© 2026 Adam J. Suarez, to the extent of the rights held. All rights reserved except as stated below.
+
+You may read, download and retain copies for personal study or research, link to this edition and cite it. The manuscript, including its TeX source, explanatory text and figures are excluded from the software license, including where they appear in the interactive reader or accompanying files. Other reuse of protected material requires permission unless applicable law, platform terms or an existing license permits it. Third-party material remains subject to its own terms.

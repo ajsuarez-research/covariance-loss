@@ -1,0 +1,122 @@
+@font-face {
+  font-family: "STIX Two Math";
+  src: url("STIXTwoMath-Regular.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+.reader { font-family: Georgia, "Iowan Old Style", "Palatino Linotype", "Times New Roman", "STIX Two Math", "Cambria Math", "DejaVu Serif", "FreeSerif", "Noto Serif", serif; font-size: 18px; line-height: 1.68; }
+.reading-shell { width: min(1120px, calc(100% - 80px)); margin: 0 auto; }
+.reading-header { display: flex; flex-wrap: wrap; align-items: center; gap: 20px; padding: 24px 0; border-bottom: 1px solid var(--rule); }
+.reading-header > a:nth-child(2) { margin-left: auto; font-size: 13px; text-decoration: none; }
+.reading-header, .reading-meta, .reading-sidebar, .reading-toc, .ltx_authors, .ltx_classification, .figure-links, figcaption, .reader footer { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "STIX Two Math", "Cambria Math", "DejaVu Sans", "FreeSans", "Noto Sans", sans-serif; }
+.reading-meta { display: flex; flex-wrap: wrap; gap: 10px 24px; align-items: center; padding: 18px 0; border-bottom: 1px solid var(--rule); font-size: 12px; color: var(--muted); }
+.reading-meta > span:last-child { margin-left: auto; }
+.reading-layout { display: grid; grid-template-columns: 210px minmax(0, 68ch); gap: 52px; margin: 42px 0 60px; align-items: start; }
+.reading-sidebar { position: sticky; top: 24px; max-height: calc(100vh - 48px); overflow-y: auto; scrollbar-width: thin; padding-right: 12px; }
+.reading-sidebar nav { display: block; }
+.reading-sidebar ol, .reading-toc ol { list-style: none; margin: 0; padding: 0; }
+.reading-sidebar li { margin: 0; }
+.reading-sidebar a { display: block; padding: 8px 0; font-size: 12px; line-height: 1.45; }
+.reading-main { min-width: 0; max-width: 100%; }
+.reader h1, .reader h2, .reader h3, .reader h4, .reader h5, .reader h6 { color: var(--ink); text-transform: none; font-family: Georgia, "Iowan Old Style", "Palatino Linotype", "Times New Roman", "STIX Two Math", "Cambria Math", "DejaVu Serif", "FreeSerif", "Noto Serif", serif; letter-spacing: normal; }
+.reader h1 { font-size: clamp(29px, 3.4vw, 40px); line-height: 1.15; letter-spacing: -.025em; margin: 0 0 22px; font-weight: 400; }
+.reader h2 { font-size: 26px; line-height: 1.25; margin: 2.2em 0 .8em; padding-top: .85em; border-top: 1px solid var(--rule); font-weight: 400; }
+.reader h3 { font-size: 21px; line-height: 1.3; margin: 1.7em 0 .65em; font-weight: 600; }
+.reader h4 { font-size: 18px; line-height: 1.4; margin: 1.4em 0 .5em; font-weight: 600; }
+.reader h5, .reader h6 { font-size: 1em; line-height: inherit; margin: 1em 0 .4em; }
+.reader .reading-sidebar h2 { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; text-transform: uppercase; letter-spacing: .12em; font-size: 10px; border: 0; margin: 0 0 12px; padding: 0; color: var(--muted); }
+.ltx_tag_section, .ltx_tag_subsection, .ltx_tag_subsubsection { color: var(--muted); }
+.ltx_p { margin: 0 0 1.05em; overflow-wrap: break-word; overflow-x: auto; overflow-y: hidden; }
+.ltx_authors { font-size: 16px; margin-bottom: 26px; }
+.ltx_personname { display: block; font-weight: 600; }
+.ltx_author_notes { display: block; color: var(--muted); font-size: 12px; line-height: 1.7; }
+.ltx_contact { display: block; }
+.ltx_abstract { margin: 24px 0 18px; padding: 18px 22px; background: #efeee8; border-left: 3px solid var(--green); border-radius: 3px; font-size: .95em; line-height: 1.62; }
+.reader .ltx_title_abstract { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; text-transform: uppercase; letter-spacing: .12em; font-size: 10px; color: var(--muted); margin: 0 0 10px; }
+.ltx_abstract p:last-child { margin-bottom: 0; }
+.ltx_classification { font-size: 12px; line-height: 1.6; color: var(--muted); margin: 9px 0; overflow-wrap: anywhere; }
+.reader .ltx_title_classification { display: inline; font: inherit; font-weight: 600; }
+.reading-toc { display: none; }
+.reading-main a { color: inherit; text-decoration-color: #b9c7bf; text-underline-offset: 3px; }
+.reading-main a:hover { color: var(--green); text-decoration-color: var(--green); }
+.reading-main .ltx_href, .reading-main .ltx_contact a, .figure-links a { color: var(--green); }
+.ltx_theorem { margin: 1.4em 0; padding: 16px 20px; border: 1px solid var(--rule); border-left: 3px solid var(--green); border-radius: 4px; background: var(--white); }
+.ltx_theorem .ltx_p { font-style: normal; }
+.ltx_theorem .ltx_font_italic:not(.ltx_emph) { font-style: normal; }
+.reader .ltx_title_theorem { margin: 0 0 .65em; font-size: 1em; font-weight: 600; line-height: 1.5; }
+.ltx_theorem_remark, .ltx_theorem_example, .ltx_theorem_definition { border: 0; border-left: 2px solid var(--rule); border-radius: 0; background: none; padding: 0 0 0 16px; }
+.ltx_theorem .ltx_p:last-child { margin-bottom: 0; }
+.ltx_proof { margin: 1em 0 1.5em; }
+.reader .ltx_title_proof { font-style: italic; font-weight: 400; margin: 0 0 .35em; }
+.ltx_font_italic { font-style: italic; }
+.ltx_font_bold { font-weight: 700; }
+.ltx_font_smallcaps { font-variant: small-caps; }
+.ltx_emph { font-style: italic; }
+.ltx_enumerate, .ltx_itemize { padding-left: 1.6em; margin: .5em 0 1em; }
+.ltx_item { padding-left: .2em; margin: .55em 0; }
+.ltx_item > .ltx_tag_item { float: left; margin-left: -1.65em; padding-right: .3em; }
+.ltx_item .ltx_p { margin-bottom: .65em; }
+.ltx_itemize > .ltx_item { list-style: none; }
+math { font-family: "STIX Two Math", "Cambria Math", "Latin Modern Math", math; font-size: 1em; line-height: 1; }
+.inline-math { display: math; vertical-align: 0; padding: 0; overflow: visible; }
+.scroll-block { display: block; max-width: 100%; min-width: 0; overflow-x: auto; overscroll-behavior-x: contain; margin: 1.1em 0; padding: .4em 1px; scrollbar-width: thin; }
+.scroll-block:focus-visible { outline: 2px solid #a45425; outline-offset: 4px; }
+.ltx_eqn_table { width: 100%; border-collapse: collapse; font-size: 1em; }
+.ltx_eqn_cell { padding: .2em 0; }
+.ltx_eqn_cell math { white-space: nowrap; }
+.ltx_eqn_eqno { padding-left: 16px; text-align: right; white-space: nowrap; font: 12px -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; color: var(--muted); }
+.ltx_eqn_center_padleft, .ltx_eqn_center_padright { width: 50%; }
+.ltx_align_left { text-align: left; }
+.ltx_align_right { text-align: right; }
+.ltx_align_center { text-align: center; }
+.ltx_align_middle { vertical-align: middle; }
+.ltx_tabular { border-collapse: collapse; font-size: 14px; line-height: 1.5; width: 100%; }
+.ltx_tabular td, .ltx_tabular th { padding: 9px 11px; border-bottom: 1px solid var(--rule); vertical-align: top; min-width: 8em; width: auto !important; }
+.ltx_tabular .ltx_p { margin: 0; }
+.ltx_tabular .ltx_align_center { text-align: center; }
+menclose[notation="box"] { border: 1px solid currentColor; padding: .3em; }
+.ltx_figure { margin: 1.8em 0; padding: 16px; background: var(--white); border: 1px solid var(--rule); border-radius: 5px; }
+.ltx_graphics { display: block; width: 100%; max-width: 100%; height: auto; margin: 0 auto; }
+.figure-image { display: block; }
+figcaption { margin-top: 14px; padding-top: 12px; border-top: 1px solid var(--rule); font-size: 13px; line-height: 1.58; color: var(--muted); }
+.ltx_tag_figure { font-weight: 650; color: var(--ink); }
+.figure-links { margin: 10px 0 0; font-size: 12px; }
+.ltx_biblist { list-style: none; padding: 0; font-size: 15px; line-height: 1.65; }
+.ltx_bibitem { margin: 0 0 1.25em; overflow-wrap: anywhere; }
+.ltx_bibitem > .ltx_tag { display: none; }
+.ltx_note { font-size: .9em; }
+.reader footer { margin-top: 40px; }
+.download.read-online { background: #e8f0e9; border-color: var(--green); color: #152e27; font-weight: 600; }
+@media (max-width: 1000px) {
+  .reading-shell { width: min(760px, calc(100% - 48px)); }
+  .reading-layout { display: block; margin-top: 32px; }
+  .reading-sidebar { display: none; }
+  .reading-toc { display: block; margin: 26px 0 10px; border: 1px solid var(--rule); border-radius: 4px; background: var(--white); font-size: 13px; }
+  .reading-toc summary { width: 100%; min-height: 44px; padding: 11px 14px; font-weight: 600; }
+  .reading-toc nav { max-height: 65vh; overflow-y: auto; padding: 0 14px 14px; }
+  .reading-toc a { display: block; padding: 8px 0; line-height: 1.5; border-top: 1px solid var(--rule); text-decoration: none; }
+}
+@media (max-width: 560px) {
+  .reader { font-size: 17px; line-height: 1.62; }
+  .reading-shell { width: calc(100% - 36px); }
+  .reading-header { padding: 18px 0; gap: 8px 14px; }
+  .reading-header .private { flex-basis: 100%; max-width: none; text-align: left; margin: 3px 0 0; }
+  .reading-header > a:nth-child(2) { font-size: 12px; }
+  .reading-meta { gap: 12px; padding: 16px 0; }
+  .reading-meta > span { flex-basis: 100%; }
+  .reading-meta > span:last-child { margin-left: 0; }
+  .reading-layout { margin-top: 30px; }
+  .reader h1 { font-size: 29px; }
+  .reader h2 { font-size: 23px; }
+  .reader h3 { font-size: 20px; }
+  .reader h4 { font-size: 18px; }
+  .ltx_abstract { padding: 16px; }
+  .ltx_theorem { padding: 13px 12px; }
+  .ltx_eqn_table { width: max-content; min-width: 100%; }
+  .ltx_eqn_center_padleft, .ltx_eqn_center_padright { width: 0; }
+  .ltx_eqn_cell.ltx_align_center { text-align: left; }
+  .ltx_eqn_cell math { text-align: left; }
+  .ltx_figure { padding: 10px; }
+  .ltx_tabular { font-size: 13px; }
+}

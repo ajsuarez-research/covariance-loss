@@ -1,0 +1,115 @@
+diff --git a/Statlib/EValues/Utility/Log.lean b/Statlib/EValues/Utility/Log.lean
+index 93174a7..8907bce 100644
+--- a/Statlib/EValues/Utility/Log.lean
++++ b/Statlib/EValues/Utility/Log.lean
+@@ -7,6 +7,7 @@ Authors: Rémy Degenne, Gaëtan Serré
+ module
+ 
+ public import Mathlib.Analysis.SpecialFunctions.Complex.Analytic
++public import Mathlib.Analysis.SpecialFunctions.Log.Deriv
+ public import Mathlib.Analysis.SpecialFunctions.Log.ENNRealLogExp
+ public import Statlib.EValues.Utility.Basic
+ 
+diff --git a/Statlib/ForMathlib/Probability/Distributions/Bernoulli.lean b/Statlib/ForMathlib/Probability/Distributions/Bernoulli.lean
+index 4f52d21..307dfe8 100644
+--- a/Statlib/ForMathlib/Probability/Distributions/Bernoulli.lean
++++ b/Statlib/ForMathlib/Probability/Distributions/Bernoulli.lean
+@@ -92,13 +92,13 @@ lemma lintegral_bernoulliMeasure' (x y : 𝓧) (p : I) {f : 𝓧 → ℝ≥0∞}
+     lintegral_smul_measure, lintegral_smul_measure, lintegral_dirac' _ hf, lintegral_dirac' _ hf,
+     coe_toNNReal_eq_ofReal, coe_toNNReal_symm_eq_ofReal, smul_eq_mul, smul_eq_mul]
+ 
+-lemma bernoulliMeasure_apply_singleton_left [MeasurableSingletonClass 𝓧] {x y : 𝓧} (hxy : x ≠ y)
++lemma bernoulliMeasure_apply_singleton_left' [MeasurableSingletonClass 𝓧] {x y : 𝓧} (hxy : x ≠ y)
+     (p : I) :
+     Ber(x, y, p) {x} = ENNReal.ofReal p := by
+   rw [bernoulliMeasure_apply_of_mem_of_notMem p (.singleton _) rfl hxy.symm,
+     coe_toNNReal_eq_ofReal]
+ 
+-lemma bernoulliMeasure_apply_singleton_right [MeasurableSingletonClass 𝓧] {x y : 𝓧} (hxy : x ≠ y)
++lemma bernoulliMeasure_apply_singleton_right' [MeasurableSingletonClass 𝓧] {x y : 𝓧} (hxy : x ≠ y)
+     (p : I) :
+     Ber(x, y, p) {y} = ENNReal.ofReal (1 - p) := by
+   rw [bernoulliMeasure_apply_of_notMem_of_mem p (.singleton _) hxy rfl,
+@@ -115,10 +115,10 @@ lemma eq_bernoulliMeasure_real_true (R : Measure Bool) [IsProbabilityMeasure R]
+         (measure_ne_top _ _)]
+   refine Measure.ext_of_singleton fun b ↦ ?_
+   cases b
+-  · rw [h_false, bernoulliMeasure_apply_singleton_right (by decide),
++  · rw [h_false, bernoulliMeasure_apply_singleton_right' (by decide),
+       ENNReal.ofReal_sub _ measureReal_nonneg, ENNReal.ofReal_one, measureReal_def,
+       ENNReal.ofReal_toReal (measure_ne_top _ _)]
+-  · rw [bernoulliMeasure_apply_singleton_left (by decide)]
++  · rw [bernoulliMeasure_apply_singleton_left' (by decide)]
+     exact (ENNReal.ofReal_toReal (measure_ne_top _ _)).symm
+ 
+ /-- A Bernoulli distribution whose parameter is a convex combination of `a` and `b` is the
+@@ -207,7 +207,7 @@ lemma bernoulliKernel_comp_apply_singleton_left [MeasurableSingletonClass 𝓧]
+     (hxy : x ≠ y) (μ : Measure I) :
+     (bernoulliKernel x y ∘ₘ μ) {x} = ∫⁻ p, ENNReal.ofReal p ∂μ := by
+   rw [Measure.bind_apply (MeasurableSet.singleton x) (bernoulliKernel x y).aemeasurable]
+-  simp_rw [bernoulliKernel_apply, bernoulliMeasure_apply_singleton_left hxy]
++  simp_rw [bernoulliKernel_apply, bernoulliMeasure_apply_singleton_left' hxy]
+ 
+ /-- The mass at `x` of the composition of `bernoulliKernel x y` with a finite measure on the unit
+ interval is the integral of the identity. -/
+@@ -249,7 +249,7 @@ open ProbabilityTheory
+ lemma boolMeasure_ofReal_eq_bernoulliMeasure (p : I) :
+     boolMeasure (ENNReal.ofReal p) (ENNReal.ofReal (1 - p)) = Ber(false, true, p) := by
+   refine ext_bool ?_ ?_
+-  · rw [boolMeasure_apply_false, bernoulliMeasure_apply_singleton_left (by decide)]
+-  · rw [boolMeasure_apply_true, bernoulliMeasure_apply_singleton_right (by decide)]
++  · rw [boolMeasure_apply_false, bernoulliMeasure_apply_singleton_left' (by decide)]
++  · rw [boolMeasure_apply_true, bernoulliMeasure_apply_singleton_right' (by decide)]
+ 
+ end MeasureTheory.Measure
+diff --git a/Statlib/Inference/QMD.lean b/Statlib/Inference/QMD.lean
+index 29562f2..90d305c 100644
+--- a/Statlib/Inference/QMD.lean
++++ b/Statlib/Inference/QMD.lean
+@@ -151,7 +151,7 @@ private lemma Lp.eLpNorm_mul_sqrt_rnDeriv {Ω : Type*} {mΩ : MeasurableSpace Ω
+ private lemma memLp_sqrt_rnDeriv {Ω : Type*} {mΩ : MeasurableSpace Ω} (m μ : Measure Ω)
+     [IsFiniteMeasure m] :
+     MemLp (fun ω => √(m.rnDeriv μ ω).toReal) 2 μ := by
+-  rw [memLp_iff, eLpNorm_lt_top_iff_lintegral_rpow_eNorm_lt_top
++  rw [memLp_iff_eLpNorm_of_ne_zero (by simp), eLpNorm_lt_top_iff_lintegral_rpow_eNorm_lt_top
+     (by simp) (by simp)
+     ((Measure.measurable_rnDeriv _ _).aemeasurable.ennreal_toReal.sqrt).aestronglyMeasurable]
+   calc
+@@ -163,9 +163,8 @@ private lemma memLp_sqrt_rnDeriv {Ω : Type*} {mΩ : MeasurableSpace Ω} (m μ :
+ private lemma Lp.memLp_mul_sqrt_rnDeriv {Ω : Type*} {mΩ : MeasurableSpace Ω} {m μ : Measure Ω}
+     [SigmaFinite m] [m.HaveLebesgueDecomposition μ] (hm : m ≪ μ) (u : Ω →₂[m] ℝ) :
+     MemLp (fun ω => u ω * √(m.rnDeriv μ ω).toReal) 2 μ := by
+-  change eLpNorm (fun ω => u ω * √(m.rnDeriv μ ω).toReal) 2 μ < ∞
+-  rw [Lp.eLpNorm_mul_sqrt_rnDeriv hm u]
+-  exact Lp.memLp u
++  rw [memLp_iff_eLpNorm_of_ne_zero (by simp), Lp.eLpNorm_mul_sqrt_rnDeriv hm u]
++  exact Lp.eLpNorm_lt_top u
+ 
+ /-- Multiplication by `√(dm/dμ)` transports the real `L²` seminorm. -/
+ private lemma Lp.lpNorm_mul_sqrt_rnDeriv {Ω : Type*} {mΩ : MeasurableSpace Ω} {m μ : Measure Ω}
+diff --git a/lakefile.toml b/lakefile.toml
+index 5d75198..a0d1e67 100644
+--- a/lakefile.toml
++++ b/lakefile.toml
+@@ -13,12 +13,7 @@ weak.linter.mathlibStandardSet = true
+ [[require]]
+ name = "mathlib"
+ git = "https://github.com/leanprover-community/mathlib4"
+-rev = "fc4f59e577feb1a4956671bc04ac18aaaf8cd842"
+-
+-[[require]]
+-name = "subverso"
+-git = "https://github.com/leanprover/subverso"
+-rev = "main"
++rev = "v4.37.1"
+ 
+ [[lean_lib]]
+ name = "Statlib"
+diff --git a/lean-toolchain b/lean-toolchain
+index 4800b00..67dcc13 100644
+--- a/lean-toolchain
++++ b/lean-toolchain
+@@ -1 +1 @@
+-leanprover/lean4:v4.36.0
+\ No newline at end of file
++leanprover/lean4:v4.37.1

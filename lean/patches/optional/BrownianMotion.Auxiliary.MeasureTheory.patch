@@ -1,0 +1,14 @@
+--- a/BrownianMotion/Auxiliary/MeasureTheory.lean
++++ b/BrownianMotion/Auxiliary/MeasureTheory.lean
+@@ -75,10 +75,6 @@
+ 
+ @[simp]
+-lemma zero_mem_parallelepiped {ι E : Type*} [Fintype ι] [AddCommGroup E] [Module ℝ E] {v : ι → E} :
+-    0 ∈ parallelepiped v := ⟨0, by simp, by simp⟩
+-
+-@[simp]
+ lemma nonempty_parallelepiped {ι E : Type*} [Fintype ι] [AddCommGroup E] [Module ℝ E] {v : ι → E} :
+-    (parallelepiped v).Nonempty := ⟨0, zero_mem_parallelepiped⟩
++    (parallelepiped ℝ v).Nonempty := ⟨0, zero_mem_parallelepiped v⟩
+ 
+ @[simp, nontriviality]

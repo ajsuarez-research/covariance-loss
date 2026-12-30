@@ -1,0 +1,12 @@
+--- a/StatLean/HypothesisTesting/ForMathlib/QuantileFunction.lean
++++ b/StatLean/HypothesisTesting/ForMathlib/QuantileFunction.lean
+@@ -238,6 +238,7 @@
+   have hcong : ((quantile ⇑(cdf P) ⁻¹' Set.Iic t) ∩ Set.Icc (0 : ℝ) 1 : Set ℝ)
+       =ᵐ[volume] (Set.Ioo 0 1 ∩ Set.Iic a : Set ℝ) := by
+-    refine (Filter.EventuallyEqSet.inter (ae_eq_refl _) hIccIoo).trans ?_
+-    rw [hstep]
++    rw [← hstep]
++    filter_upwards [hIccIoo] with u hu
++    exact and_congr_right fun _ => hu
+   rw [measure_congr hcong]
+   -- The interval `Ioo 0 1 ∩ Iic a` has the same volume as `Ioc 0 a`, namely `ofReal a`.

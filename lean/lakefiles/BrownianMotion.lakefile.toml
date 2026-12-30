@@ -1,0 +1,44 @@
+name = "BrownianMotion"
+version = "0.0.0"
+
+[leanOptions]
+pp.unicode.fun = true
+autoImplicit = false
+relaxedAutoImplicit = false
+
+[[require]]
+name = "mathlib"
+git = "https://github.com/leanprover-community/mathlib4.git"
+rev = "v4.37.1"
+
+[[lean_lib]]
+name = "BrownianMotion"
+moreLeanArgs = ["-DmaxHeartbeats=1000000"]
+roots = [
+  "BrownianMotion.Auxiliary.HasLaw",
+  "BrownianMotion.Auxiliary.Topology",
+  "BrownianMotion.Auxiliary.DenseCountable",
+  "BrownianMotion.Continuity.LimitModification",
+  "BrownianMotion.Auxiliary.FiniteInf",
+  "BrownianMotion.Auxiliary.MeanInequalities",
+  "BrownianMotion.Auxiliary.ENNReal",
+  "BrownianMotion.Continuity.Chaining",
+  "BrownianMotion.Auxiliary.Algebra",
+  "BrownianMotion.Auxiliary.Metric",
+  "BrownianMotion.Auxiliary.MeasureTheory",
+  "BrownianMotion.Continuity.CoveringNumber",
+  "BrownianMotion.Continuity.HasBoundedInternalCoveringNumber",
+  "BrownianMotion.Continuity.IsKolmogorovProcess",
+  "BrownianMotion.Continuity.KolmogorovChentsovInequality",
+  "BrownianMotion.Gaussian.StochasticProcesses",
+  "BrownianMotion.Continuity.KolmogorovChentsov",
+  "BrownianMotion.Auxiliary.LinearAlgebra",
+  "BrownianMotion.Auxiliary.ContinuousBilinForm",
+  "BrownianMotion.Gaussian.CovMatrix",
+  "BrownianMotion.Gaussian.GaussianProcess",
+  "BrownianMotion.Gaussian.Moment",
+  "BrownianMotion.Auxiliary.NNReal",
+  "BrownianMotion.Gaussian.Gaussian",
+  "BrownianMotion.Gaussian.ProjectiveLimit",
+  "BrownianMotion.Gaussian.BrownianMotion"
+]

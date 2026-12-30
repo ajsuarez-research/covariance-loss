@@ -1,0 +1,24 @@
+diff --git a/lakefile.lean b/lakefile.lean
+index a61eef7..e0f3e5b 100644
+--- a/lakefile.lean
++++ b/lakefile.lean
+@@ -22,10 +22,11 @@
+   require «doc-gen4» from git
+     "https://github.com/leanprover/doc-gen4" @ "v4.35.0"
+ 
+-require "leanprover-community" / "mathlib" @ git "v4.35.0"
++require "leanprover-community" / "mathlib" @ git "v4.37.1"
+ 
+ @[default_target]
+ lean_lib «StatLean» where
++  allowNonModules := true
+   -- add any library configuration options here
+ 
+ -- Dependency-graph extractor for the website (see `Scripts/ExtractDeps.lean`).
+diff --git a/lean-toolchain b/lean-toolchain
+index a6aff06..67dcc13 100644
+--- a/lean-toolchain
++++ b/lean-toolchain
+@@ -1 +1 @@
+-leanprover/lean4:v4.35.0
++leanprover/lean4:v4.37.1

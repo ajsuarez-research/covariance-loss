@@ -1,0 +1,39 @@
+Lean build · Passed
+Frequentist Calibration of Martingale Posteriors: The Limits of Predictive Smoothing
+v1.0.0 · 2026-12-29 · leanprover/lean4:v4.37.1
+covariance-loss-lean-v1.0.0.zip  SHA-256
+da2b2d594ab9096e7781688c071e8de3ad26fdc3598ccbf79027075c4c0c6952
+
+Lake built the released sources on 2026-12-30 using linux-x86_64 and cached dependencies
+(11,662 build jobs).
+
+Rebuild of these proof inputs
+Ubuntu 24.04.5 LTS · Pixi 0.78.0 · 2026-12-30
+Fresh project build with cached dependencies. The optional cache download was
+unnecessary. The build used the staged archive with identical proof inputs. The
+distributed archive updates only the packaging and its checksums.
+  verify-files  exit 0
+  toolchain  exit 0
+  materialize  exit 0
+  check-deps  exit 0
+  build  exit 0
+  audit  exit 0
+  kernels  exit 0
+
+Earlier project build
+The review covered 1,462 paper modules. Lake recorded 11,662 jobs, including
+dependencies.
+The reviewed package input digests cover the formal sources and the shared modules.
+
+Reproduce from covariance-loss-lean-v1.0.0.zip
+The cache command is optional. Omitting it builds mathlib locally.
+
+unzip covariance-loss-lean-v1.0.0.zip -d lean-source
+cd lean-source
+pixi run --locked verify-files
+pixi run --locked materialize
+pixi run --locked check-deps
+pixi run --locked cache
+pixi run --locked build
+pixi run --locked audit
+pixi run --locked kernels
